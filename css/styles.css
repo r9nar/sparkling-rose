@@ -1,0 +1,85 @@
+  /* Rose & Bouquet - styles | (c) 2026 r9nar. All rights reserved. */
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #05030a; color: #f3e6e0;
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  #stage {
+    display: block; width: 100vw; height: 100vh; height: 100dvh;
+    touch-action: none; cursor: grab; outline: none;
+  }
+  #stage:active { cursor: grabbing; }
+
+  .overlay { position: fixed; pointer-events: none; z-index: 2; }
+  #status {
+    inset: 0; display: flex; align-items: center; justify-content: center;
+    letter-spacing: .28em; text-transform: uppercase; font-size: 11px;
+    color: #d9b9a8; background: #05030a; transition: opacity .6s ease;
+  }
+  #status.hidden { opacity: 0; }
+  #status.error { letter-spacing: .04em; text-transform: none; font-size: 14px; color: #ffb3b3; padding: 2rem; text-align: center; }
+
+  #hint {
+    left: 50%; transform: translateX(-50%);
+    bottom: max(16px, env(safe-area-inset-bottom));
+    white-space: nowrap; font-size: 11px; letter-spacing: .16em;
+    color: #d8bcab; text-transform: uppercase;
+    padding: 7px 15px; border-radius: 999px;
+    background: rgba(10, 5, 9, .55);
+    border: 1px solid rgba(255, 226, 208, .12);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: .85; transition: opacity .9s ease;
+  }
+  #hint.hidden { opacity: 0; }
+
+  /* top-right controls: switch + replay side by side */
+  .controls {
+    position: fixed; z-index: 3;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    display: flex; align-items: center; gap: 8px;
+  }
+  .switch {
+    display: flex; align-items: center; padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 233, 222, .07);
+    border: 1px solid rgba(255, 226, 208, .22);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .switch-btn {
+    border: 0; background: transparent; cursor: pointer;
+    color: #d9b9a8; border-radius: 999px;
+    padding: 6px 14px; font: inherit; font-size: 11px;
+    letter-spacing: .16em; text-transform: uppercase;
+    transition: background .25s ease, color .25s ease;
+  }
+  .switch-btn:hover { color: #fff3ec; }
+  .switch-btn.active {
+    background: rgba(255, 233, 222, .18);
+    color: #fff3ec;
+    box-shadow: inset 0 0 0 1px rgba(255, 226, 208, .28);
+  }
+  .switch-btn:focus-visible, #replay:focus-visible { outline: 2px solid #f4c98a; outline-offset: 2px; }
+
+  #replay {
+    pointer-events: auto; cursor: pointer;
+    background: rgba(255, 233, 222, .07);
+    border: 1px solid rgba(255, 226, 208, .22);
+    color: #f0d9cb; border-radius: 999px;
+    padding: 9px 16px; font: inherit; font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: background .25s ease, border-color .25s ease;
+  }
+  #replay:hover { background: rgba(255, 233, 222, .16); border-color: rgba(255, 226, 208, .45); }
+  #replay:active { transform: translateY(1px); }
+
+  @media (max-width: 480px) {
+    .controls { gap: 6px; }
+    .switch-btn { padding: 6px 10px; font-size: 10px; letter-spacing: .12em; }
+    #replay { padding: 9px 12px; font-size: 10px; letter-spacing: .12em; }
+  }
